@@ -1,5 +1,6 @@
 class MedianFinder {
 private:
+    // SC- O(n)
     priority_queue<int> max_heap;
     priority_queue<int, vector<int>, greater<int>> min_heap;
 public:
@@ -7,29 +8,29 @@ public:
     }
     
     void addNum(int num) {
-        if(max_heap.empty() or num<max_heap.top())
+        // TC- O(logn)
+        if(max_heap.empty() or num<=max_heap.top()) // because lower half depicted by amx heap
             max_heap.push(num);
         else
             min_heap.push(num);
-        
+
         // balance
         if(max_heap.size()>min_heap.size()+1){
-            int top = max_heap.top();
+            min_heap.push(max_heap.top());
             max_heap.pop();
-            min_heap.push(top);
         }
         else if(min_heap.size()>max_heap.size()){
-            int top = min_heap.top();
+            max_heap.push(min_heap.top());
             min_heap.pop();
-            max_heap.push(top);
         }
     }
     
     double findMedian() {
-        if(max_heap.size()>min_heap.size())
+        // TC- O(1)
+        if (max_heap.size()==min_heap.size())
+            return ((double) max_heap.top() + min_heap.top())/2.0;
+        else
             return (double) max_heap.top();
-        
-        return (double) (max_heap.top()+min_heap.top()) / 2.0;
     }
 };
 
