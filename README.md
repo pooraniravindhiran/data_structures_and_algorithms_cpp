@@ -169,6 +169,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0071-simplify-path](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0071-simplify-path/) | Medium |
 | [0076-minimum-window-substring](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0076-minimum-window-substring/) | Hard |
 | [0079-word-search](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0079-word-search/) | Medium |
+| [0093-restore-ip-addresses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0093-restore-ip-addresses/) | Medium |
 | [0208-implement-trie-prefix-tree](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0208-implement-trie-prefix-tree/) | Medium |
 | [0211-design-add-and-search-words-data-structure](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0211-design-add-and-search-words-data-structure/) | Medium |
 | [0212-word-search-ii](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0212-word-search-ii/) | Hard |
@@ -750,6 +751,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | ------- | ------- |
 | [0037-sudoku-solver](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0037-sudoku-solver/) | Hard |
 | [0079-word-search](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0079-word-search/) | Medium |
+| [0093-restore-ip-addresses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0093-restore-ip-addresses/) | Medium |
 | [0212-word-search-ii](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0212-word-search-ii/) | Hard |
 | [0301-remove-invalid-parentheses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0301-remove-invalid-parentheses/) | Hard |
 | [0465-optimal-account-balancing](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0465-optimal-account-balancing/) | Hard |
