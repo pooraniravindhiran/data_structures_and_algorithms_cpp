@@ -1,40 +1,41 @@
-// TC- O(n+l) where n is len of encoded string and l is len of decoded string
-// SC- O(n+l)
+// TC- O(n)
+// SC- O(n)
 
 class Solution {
 public:
     string decodeString(string s) {
-        stack<int> future_counts;
-        stack<string> strs;
-
-        string curr = "";
-        int num = 0;
+        int i = 0;
+        int n = s.size();
+        stack<pair<int, string>> st;
+        int num=0;
+        string curr="";
 
         for(int i=0; i<s.size(); i++){
             char ch = s[i];
+
             if(isdigit(ch))
-                num = (num*10) + (ch-'0');
+                num = (num*10)+(ch-'0');
+            
             else if(ch=='['){
-                future_counts.push(num);
-                strs.push(curr);
-                num = 0;
+                st.push({num, curr});
                 curr = "";
+                num = 0;
             }
+
             else if(ch==']'){
-                string prev = strs.top();
-                strs.pop();
+                pair<int, string> top = st.top();
+                st.pop();
+                int count = top.first;
+                string prev = top.second;
 
-                int curr_count = future_counts.top();
-                future_counts.pop();
-
-                for(int i=0; i<curr_count; i++)
+                for(int j=0; j<count; j++)
                     prev += curr;
+                
                 curr = prev;
-    
             }
-            else{
+
+            else
                 curr += ch;
-            }
         }
         return curr;
     }
