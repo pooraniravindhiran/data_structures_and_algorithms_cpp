@@ -8,7 +8,7 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
- // TC- O(m+n)
+ // TC- O(max(m,n))
  // SC- O(1)
 
 class Solution {
