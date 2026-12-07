@@ -8,27 +8,32 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
+ // TC- O(m+n)
+ // SC- O(1)
+
 class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        int carry = 0;
-        int sum = 0;
         ListNode* dummy = new ListNode();
         ListNode* curr = dummy;
+        int carry = 0;
+
         while(l1 or l2 or carry){
-            int a = l1 ? l1->val: 0;
-            int b = l2 ? l2->val:0;
-            sum = a+b+carry;
+            int a = (l1==NULL) ? 0:l1->val;
+            int b = (l2==NULL) ? 0:l2->val;
+            if(l1)
+                l1 = l1->next; 
+            if(l2)
+                l2 = l2->next;
+            int sum = a+b+carry;
+            // cout<<sum<<endl;
             carry = sum/10;
             sum = sum%10;
             ListNode* node = new ListNode(sum);
             curr->next = node;
-            curr = curr->next;
-            if(l1)
-                l1=l1->next;
-            if(l2)
-                l2= l2->next;
+            curr = node;
         }
+
         return dummy->next;
     }
 };
