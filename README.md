@@ -118,6 +118,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 ## Dynamic Programming
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [0022-generate-parentheses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0022-generate-parentheses/) | Medium |
 | [0045-jump-game-ii](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0045-jump-game-ii/) | Medium |
 | [0055-jump-game](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0055-jump-game/) | Medium |
 | [0062-unique-paths](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0062-unique-paths/) | Medium |
@@ -165,6 +166,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0012-integer-to-roman](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0012-integer-to-roman/) | Medium |
 | [0014-longest-common-prefix](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0014-longest-common-prefix/) | Easy |
 | [0020-valid-parentheses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0020-valid-parentheses/) | Easy |
+| [0022-generate-parentheses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0022-generate-parentheses/) | Medium |
 | [0049-group-anagrams](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0049-group-anagrams/) | Medium |
 | [0071-simplify-path](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0071-simplify-path/) | Medium |
 | [0076-minimum-window-substring](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0076-minimum-window-substring/) | Hard |
@@ -749,6 +751,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 ## Backtracking
 | Problem Name | Difficulty |
 | ------- | ------- |
+| [0022-generate-parentheses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0022-generate-parentheses/) | Medium |
 | [0037-sudoku-solver](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0037-sudoku-solver/) | Hard |
 | [0079-word-search](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0079-word-search/) | Medium |
 | [0093-restore-ip-addresses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0093-restore-ip-addresses/) | Medium |
@@ -831,4 +834,8 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [1035-uncrossed-lines](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/1035-uncrossed-lines/) | Medium |
+## Bracket Sequences
+| Problem Name | Difficulty |
+| ------- | ------- |
+| [0022-generate-parentheses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0022-generate-parentheses/) | Medium |
 <!---LeetCode Topics End-->
