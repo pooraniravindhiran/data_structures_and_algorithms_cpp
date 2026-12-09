@@ -4,54 +4,56 @@
 class Solution {
 public:
     double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
-        // merging is O(m+n), instead find a cut in nums1 at mid_i that will split it into elements that go into left and right of merged array. Similarly for nums2 at mid_j = halflen-mid_i. You can do binary search to find cut on smallest array. So TC is O(log(min(m, n)))
+        int m = nums1.size();
+        int n = nums2.size();
 
-        if(nums1.size()>nums2.size())
+        if(m>n){
             swap(nums1, nums2);
+            swap(m, n);
+        }
+        
+        int half_len = (m+n+1)/2;
+        int left = 0;
+        int right = m;
 
-        int m = nums1.size(), n=nums2.size();
-        int halflen = (m+n+1)/2;
-
-        int left = 0, right = m; // cut can be even at m
         while(left<=right){
-            // partition is valid if Aleft<=Bright and Bleft<=Aright
-            // if partition is invalid:
-                // move cut in nums1 to right if Bleft>Aright
-                // move cut in nums1 to left if Aleft>Bright
-            
-            int mid_i = left+(right-left)/2;
-            int mid_j = halflen-mid_i;
+            int mid1 = left+(right-left)/2;
+            int mid2 = half_len-mid1;
 
-            if(mid_i<m and mid_j>0 and nums2[mid_j-1]>nums1[mid_i])
-                left = mid_i+1;
-            else if(mid_i>0 and mid_j<n and nums1[mid_i-1]>nums2[mid_j])
-                right = mid_i-1;
+            // if Aleft>Bright - move mid1 to left
+            if(mid1>0 and mid2<n and nums1[mid1-1]>nums2[mid2])
+                right = mid1-1;
+
+            // if Aright<Bleft - move mid1 to right
+            else if(mid2>0 and mid1<m and nums1[mid1]<nums2[mid2-1])
+                left = mid1+1;
+
             else{
-                // cut is found, find median
+                // found cut
+                // max left
                 int max_left;
-                if(mid_i==0)
-                    max_left = nums2[mid_j-1];
-                else if(mid_j==0)
-                    max_left = nums1[mid_i-1];
+                if(mid1==0)
+                    max_left = nums2[mid2-1];
+                else if(mid2==0)
+                    max_left = nums1[mid1-1];
                 else
-                    max_left = max(nums1[mid_i-1], nums2[mid_j-1]);
-                
+                    max_left = max(nums1[mid1-1], nums2[mid2-1]);
+
                 if((m+n)%2!=0)
                     return max_left;
-                
+
+                // min right
                 int min_right;
-                if(mid_i==m)
-                    min_right = nums2[mid_j];
-                else if(mid_j==n)
-                    min_right = nums1[mid_i];
+                if(mid1==m)
+                    min_right = nums2[mid2];
+                else if(mid2==n)
+                    min_right = nums1[mid1];
                 else
-                    min_right = min(nums1[mid_i], nums2[mid_j]);
+                    min_right = min(nums1[mid1], nums2[mid2]);
 
-                return (min_right+max_left)/2.0;
+                return ((double)max_left+min_right)/2.0;
             }
-
         }
         return 0.0;
-
     }
 };
