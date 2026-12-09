@@ -1,6 +1,3 @@
-// TC- O(nlogk)
-// SC- O(k)
-
 /**
  * Definition for singly-linked list.
  * struct ListNode {
@@ -11,26 +8,33 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
+ // TC- O(nlogk)
+ // SC- O(k)
+
 class Solution {
+private:
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        ListNode* dummy = new ListNode();
-        ListNode* curr = dummy;
-        auto cmp = [& lists](const auto& a, const auto& b){return a->val>b->val;};
+        auto cmp = [&](ListNode* a, ListNode*b){return a->val>b->val;};
         priority_queue<ListNode*, vector<ListNode*>, decltype(cmp)> min_heap(cmp);
 
-        for(auto& curr_list:lists){
-            if(curr_list)
-                min_heap.push(curr_list);
+        for(ListNode* list:lists){
+            if(list)
+                min_heap.push(list);
         }
-        
+
+        ListNode* dummy = new ListNode();
+        ListNode* curr = dummy;
         while(!min_heap.empty()){
-            ListNode* top = min_heap.top();
+            // pop
+            ListNode* node = min_heap.top();
             min_heap.pop();
-            curr->next = top;
-            if(top->next)
-                min_heap.push(top->next);
-            curr = curr->next;
+
+            curr->next = node;
+            curr = node;
+
+            if(node->next)
+                min_heap.push(node->next);
         }
         return dummy->next;
     }
