@@ -1,48 +1,48 @@
+// TC- O(1)
+// SC- O(1)
+
 class Solution {
 public:
     bool isValidSudoku(vector<vector<char>>& board) {
-        int nrows = 9;
-        int ncols = 9;
-
-        for(int i=0; i<nrows; i++){
-            vector<bool> digits(9, false);
-            for(int j=0; j<ncols; j++){
-                if(board[i][j]=='.')
+        vector<bool> visited (10, false);
+        for(auto& row:board){
+            for(int i=0; i<row.size(); i++){
+                if(row[i]=='.')
                     continue;
-                if(digits[board[i][j]-'1']==true)
+                if(visited[row[i]-'0']){
+                    // cout<<"yes";
                     return false;
-                digits[board[i][j]-'1'] = true;
+                }
+                visited[row[i]-'0'] = true;
             }
+            visited.assign(10, false);
         }
 
-        for(int j=0; j<ncols; j++){
-            vector<bool> digits(9, false);
-            for(int i=0; i<nrows; i++){
+        for(int j=0; j<board[0].size(); j++){
+            for(int i=0; i<board.size(); i++){
                 if(board[i][j]=='.')
                     continue;
-                if(digits[board[i][j]-'1']==true)
+                if(visited[board[i][j]-'0'])
                     return false;
-                digits[board[i][j]-'1'] = true;
+                visited[board[i][j]-'0'] = true;
             }
+            visited.assign(10, false);
         }
 
-        for(int i=0; i<nrows; i++){
-            int start_r = (i/3)*3;
-            int start_c = (i%3)*3;
-            // cout<<start_r<<" "<<start_c<<endl;
-            vector<bool> digits(9, false);
-            for(int j=0; j<nrows; j++){
-                int r = (j/3)+start_r;
-                int c = (j%3)+start_c;
-                // cout<<r<<" "<<c<<endl;
-                if(board[r][c]=='.')
+        for(int i=0; i<9; i++){
+            int sr = (i/3)*3; // 0,1,2 have 0; 3,4,5 have 3; 6,7,8 have 6
+            int sc = (i%3)*3; // 0,3,6 have 0; 1,4,7 have 3;
+            for(int j=0; j<9; j++){
+                int a = sr+ (j/3); // 0,0,0,1,1,1,
+                int b = sc+ (j%3); // 0,1,2
+                if(board[a][b]=='.')
                     continue;
-                if(digits[board[r][c]-'1']==true)
+                if(visited[board[a][b]-'0'])
                     return false;
-                digits[board[r][c]-'1'] = true;
+                visited[board[a][b]-'0'] = true;
             }
+            visited.assign(10, false);
         }
         return true;
-
     }
 };
