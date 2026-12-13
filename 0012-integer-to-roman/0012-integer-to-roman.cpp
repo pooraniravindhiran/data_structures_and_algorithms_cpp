@@ -9,7 +9,7 @@ public:
     string intToRoman(int num) {
         string roman;
         for(int i=0; i<values.size(); i++){
-            while(values[i]<=num){
+            while(num>=values[i]){
                 roman += symbols[i];
                 num -= values[i];
             }
