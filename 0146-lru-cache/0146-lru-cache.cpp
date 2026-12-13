@@ -1,39 +1,40 @@
+// SC- O(capacity)
+
 class LRUCache {
 private:
-    struct Node{
-        int key;
+    struct ListNode{
         int val;
-        Node* prev;
-        Node* next;
+        int key;
+        ListNode* prev;
+        ListNode* next;
 
-        Node(int k, int v):key(k), val(v){
+        ListNode(int k, int v):key(k), val(v){
             prev = NULL;
             next = NULL;
         }
     };
 
-    unordered_map<int, Node*> mp;
-    int capacity;
-    Node* head;
-    Node* tail;
+    ListNode* head = new ListNode(-1, -1);
+    ListNode* tail = new ListNode(-1, -1);
 
-    void remove(Node* node){
+    int capacity;
+    unordered_map<int, ListNode*> mp;
+
+    void remove(ListNode* node){
         node->prev->next = node->next;
         node->next->prev = node->prev;
     }
 
-    void add(Node* node){
+    void add(ListNode* node){
         tail->prev->next = node;
-        node->prev = tail->prev;
         node->next = tail;
+        node->prev = tail->prev;
         tail->prev = node;
     }
-
 public:
     LRUCache(int capacity) {
+        // TC- O(1)
         this->capacity = capacity;
-        head = new Node(-1, -1);
-        tail = new Node(-1, -1);
         head->next = tail;
         tail->prev = head;
     }
@@ -47,33 +48,39 @@ public:
     
     int get(int key) {
         // TC- O(1)
+
         if(mp.find(key)==mp.end())
             return -1;
         
-        Node* node = mp[key];
+        ListNode* node = mp[key];
+
+        // make it most recently used
         remove(node);
         add(node);
+
         return node->val;
     }
     
     void put(int key, int value) {
+        // TC- O(1)
+
         if(mp.find(key)!=mp.end()){
-            Node* node = mp[key];
+            ListNode* node = mp[key];
             node->val = value;
             remove(node);
             add(node);
             return;
         }
 
-        Node* node = new Node(key, value);
+        ListNode* node = new ListNode(key, value);
         add(node);
         mp[key] = node;
 
         if(mp.size()>capacity){
-            Node* lru = head->next;
-            remove(lru);
+            ListNode* lru = head->next;
             mp.erase(lru->key);
-            delete lru;
+            remove(lru);
+            delete(lru);
         }
     }
 };
