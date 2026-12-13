@@ -1,24 +1,29 @@
-// SC- O(s*l)
+// SC- O(l*s)
 
 class SnapshotArray {
-public:
-    vector<vector<pair<int, int>>> snapshots;
+private:
+    vector<vector<vector<int>>> ds;
     int snap_id;
-
+public:
     SnapshotArray(int length) {
+        // TC- O(l)
         snap_id = 0;
-        snapshots.resize(length);
+        ds.assign(length, vector<vector<int>> {});
         for(int i=0; i<length; i++)
-            snapshots[i].push_back({snap_id, 0});
+            ds[i].push_back({snap_id, 0});
     }
     
     void set(int index, int val) {
         // TC- O(1)
-        int curr_snap = snapshots[index].back().first;
-        if(curr_snap==snap_id)
-            snapshots[index].back().second = val;
+        auto& curr = ds[index].back();
+
+        int curr_snapid = curr[0];
+        int curr_val = curr[1];
+
+        if(curr_snapid==snap_id)
+            ds[index].back()[1] = val;
         else
-            snapshots[index].push_back({snap_id, val});
+            ds[index].push_back({snap_id, val});
     }
     
     int snap() {
@@ -28,23 +33,19 @@ public:
     
     int get(int index, int snap_id) {
         // TC- O(log s)
-        auto & curr_idx = snapshots[index];
-        int left = 0, right = curr_idx.size()-1;
-        int ans = 0;
-
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
-
-            if (curr_idx[mid].first <= snap_id) {
-                ans = mid;          // valid candidate
-                left = mid + 1;     // try to find a later valid one
-            }
-            else {
-                right = mid - 1;    // too large
-            }
+        auto& curr = ds[index];
+        int left = 0;
+        int right = curr.size()-1;
+        while(left<=right){
+            int mid = left+(right-left)/2;
+            if(curr[mid][0]==snap_id)
+                return curr[mid][1];
+            else if(curr[mid][0]<snap_id)
+                left = mid+1;
+            else
+                right = mid-1;
         }
-
-        return curr_idx[ans].second;
+        return curr[right][1];
     }
 };
 
