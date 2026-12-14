@@ -1,21 +1,24 @@
-// TC- O(nlogn+nL) where l is avg folder path length
-// SC- O(n)
+// TC- O(nlogn+nL)
+// SC- O(nL)
 
 class Solution {
 public:
     vector<string> removeSubfolders(vector<string>& folder) {
         sort(folder.begin(), folder.end());
 
-        vector<string> res;
-        res.push_back(folder[0]);
+        vector<string> filtered;
 
-        for(int i=1; i<folder.size(); i++){
-            string lastfolder = res.back();
+        for(int i=0; i<folder.size(); i++){
+            if(filtered.empty()){
+                filtered.push_back(folder[i]);
+                continue;
+            }
 
-            // if folder doesn't start with lastfolder or it does but does'nt end with /, then add
-            if(folder[i].compare(0, lastfolder.size(), lastfolder)!=0 or folder[i][lastfolder.size()]!='/')
-                res.push_back(folder[i]);
+            string& last = filtered.back();
+            if(folder[i].substr(0, last.size())==last and folder[i].size()>last.size() and folder[i][last.size()]=='/')
+                continue;
+            filtered.push_back(folder[i]);
         }
-        return res;
+        return filtered;
     }
 };
