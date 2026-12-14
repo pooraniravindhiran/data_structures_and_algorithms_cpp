@@ -123,6 +123,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0045-jump-game-ii](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0045-jump-game-ii/) | Medium |
 | [0055-jump-game](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0055-jump-game/) | Medium |
 | [0062-unique-paths](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0062-unique-paths/) | Medium |
+| [0072-edit-distance](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0072-edit-distance/) | Medium |
 | [0085-maximal-rectangle](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0085-maximal-rectangle/) | Hard |
 | [0121-best-time-to-buy-and-sell-stock](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0121-best-time-to-buy-and-sell-stock/) | Easy |
 | [0122-best-time-to-buy-and-sell-stock-ii](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0122-best-time-to-buy-and-sell-stock-ii/) | Medium |
@@ -170,6 +171,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0022-generate-parentheses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0022-generate-parentheses/) | Medium |
 | [0049-group-anagrams](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0049-group-anagrams/) | Medium |
 | [0071-simplify-path](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0071-simplify-path/) | Medium |
+| [0072-edit-distance](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0072-edit-distance/) | Medium |
 | [0076-minimum-window-substring](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0076-minimum-window-substring/) | Hard |
 | [0079-word-search](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0079-word-search/) | Medium |
 | [0093-restore-ip-addresses](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0093-restore-ip-addresses/) | Medium |
