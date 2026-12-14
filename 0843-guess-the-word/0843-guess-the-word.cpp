@@ -1,6 +1,3 @@
-// TC- O(n^2) since O(g*n^2) but g is bounded and match is O(1) because 6 letters
-// SC- O(n)
-
 /**
  * // This is the Master's API interface.
  * // You should not implement it, or speculate about its implementation
@@ -9,58 +6,60 @@
  *     int guess(string word);
  * };
  */
+// TC- O(n^2)
+// SC- O(n)
+
 class Solution {
 private:
-    int match(string& a, string& b){
-        int ans = 0;
-        for(int i=0; i<a.size(); i++){
+    int match(string a, string b){
+        int count = 0;
+        for(int i=0; i<6; i++){
             if(a[i]==b[i])
-                ans++;
+                count++;
         }
-        return ans;
+        return count;
     }
+
 public:
     void findSecretWord(vector<string>& words, Master& master) {
         vector<string> candidates = words;
+
         while(!candidates.empty()){
 
-            // make a good guess. meaning pick a word, a) find number of matches it will have with every other word. b) group words by number of matches. c) worst case is largest group d) minimize largest group
-            int best_idx = 0;
-            int best_worstcase = INT_MAX;
-            for(int i=0; i<candidates.size(); i++){
-                vector<int> count(7, 0); // 0 to all 6 matching
-                for(int j=0; j<candidates.size(); j++){
-                    int m = match(candidates[i], candidates[j]);
-                    count[m]++;
+            // pick a word from candidates
+            string guess;
+            int best = INT_MAX;
+            for(string w:candidates){
+                vector<int> buckets(7, 0); // there can be 0 matching too
+
+                for(string candidate:candidates){
+                    int m = match(w, candidate);
+                    buckets[m]++;
                 }
 
-                int worstcase = 0;
-                for(int c: count){
-                    if(c>worstcase)
-                        worstcase = c;
-                }
+                int largest = *max_element(buckets.begin(), buckets.end());
 
-                if(worstcase<best_worstcase){
-                    best_idx = i;
-                    best_worstcase = worstcase;
+                if(largest<best){
+                    best = largest;
+                    guess = w;
                 }
             }
 
-            // call master and find match
-            string guess = candidates[best_idx];
-            int response = master.guess(guess);
-
-            // if 6, then return
-            if(response==6)
+            // call master and get num of exact matches
+            int matches = master.guess(guess);
+            if(matches==6)
                 return;
+            
 
-            // otherwise, eliminate words from candidate pool that don't go well. meaning which have less match
-            vector<string> next;
-            for(string& word:candidates){
-                if(match(word, guess)==response)
-                    next.push_back(word);
+            // prune candidates by retaining only words who have those matches
+            vector<string> remaining;
+            for(string word:candidates){
+                if(match(guess,word)==matches)
+                    remaining.push_back(word);
             }
-            candidates = next;
+
+            candidates = remaining;
+
         }
     }
 };
