@@ -45,6 +45,9 @@ public:
             else
                 right = mid-1;
         }
+
+        // what if req snap is isnt there? then u return largest id that is smaller than given- so right.
+        // left stores smallest id that is larger than given.
         return curr[right][1];
     }
 };
