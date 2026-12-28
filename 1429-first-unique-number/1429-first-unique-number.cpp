@@ -7,10 +7,8 @@ private:
 public:
     FirstUnique(vector<int>& nums) {
         // TC- O(n)
-        for(auto& num:nums){
-            q.push(num);
-            freq[num]++;
-        }
+        for(auto& num:nums)
+            add(num);
     }
     
     int showFirstUnique() {
@@ -26,8 +24,11 @@ public:
     
     void add(int value) {
         // TC- O(1)
-        q.push(value);
         freq[value]++;
+
+        if(freq[value]==1)
+            q.push(value);
+        
     }
 };
 
