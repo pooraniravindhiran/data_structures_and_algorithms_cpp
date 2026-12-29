@@ -140,6 +140,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [1235-maximum-profit-in-job-scheduling](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/1235-maximum-profit-in-job-scheduling/) | Hard |
 | [1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array/) | Hard |
 | [1723-find-minimum-time-to-finish-all-jobs](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/1723-find-minimum-time-to-finish-all-jobs/) | Hard |
+| [2571-minimum-operations-to-reduce-an-integer-to-0](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/2571-minimum-operations-to-reduce-an-integer-to-0/) | Medium |
 ## Greedy
 | Problem Name | Difficulty |
 | ------- | ------- |
@@ -162,6 +163,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [1580-put-boxes-into-the-warehouse-ii](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/1580-put-boxes-into-the-warehouse-ii/) | Medium |
 | [1727-largest-submatrix-with-rearrangements](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/1727-largest-submatrix-with-rearrangements/) | Medium |
 | [1975-maximum-matrix-sum](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/1975-maximum-matrix-sum/) | Medium |
+| [2571-minimum-operations-to-reduce-an-integer-to-0](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/2571-minimum-operations-to-reduce-an-integer-to-0/) | Medium |
 ## String
 | Problem Name | Difficulty |
 | ------- | ------- |
@@ -712,6 +714,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0371-sum-of-two-integers](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0371-sum-of-two-integers/) | Medium |
 | [0465-optimal-account-balancing](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/0465-optimal-account-balancing/) | Hard |
 | [1723-find-minimum-time-to-finish-all-jobs](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/1723-find-minimum-time-to-finish-all-jobs/) | Hard |
+| [2571-minimum-operations-to-reduce-an-integer-to-0](https://github.com/pooraniravindhiran/data_structures_and_algorithms_cpp/tree/main/2571-minimum-operations-to-reduce-an-integer-to-0/) | Medium |
 ## Graph Theory
 | Problem Name | Difficulty |
 | ------- | ------- |
