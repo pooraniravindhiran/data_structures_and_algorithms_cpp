@@ -1,5 +1,5 @@
-// TC- O(nl+llogl)
-// SC- O(n)
+// TC- O(n+llogl)
+// SC- O(n+logl)
 
 class UnionFind{
 private:
