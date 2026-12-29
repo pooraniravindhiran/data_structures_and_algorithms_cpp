@@ -1,19 +1,19 @@
-// TC- O(eloge)
+// TC- O(nl+llogl)
 // SC- O(n)
 
 class UnionFind{
+private:
+    vector<int> parent;
+    vector<int> rank;
 public:
-    vector<int> parent, rank;
     int components;
-
     UnionFind(int n){
         components = n;
-        parent.resize(n);
-        rank.resize(n, 0);
+        rank.assign(n, 0);
+        parent.assign(n, 0);
         for(int i=0; i<n; i++)
             parent[i] = i;
     }
-
     int find(int x){
         if(parent[x]!=x)
             parent[x] = find(parent[x]);
@@ -27,6 +27,8 @@ public:
         if(px==py)
             return;
         
+        components--;
+
         if(rank[px]<rank[py])
             parent[px] = py;
         else if(rank[px]>rank[py])
@@ -35,17 +37,17 @@ public:
             parent[px] = py;
             rank[py]++;
         }
-        components--;
+
     }
 };
 
 class Solution {
 public:
     int earliestAcq(vector<vector<int>>& logs, int n) {
-        UnionFind uf(n);
-
         sort(logs.begin(), logs.end());
-        for(auto& log:logs){
+        UnionFind uf(n);
+        for(int i=0; i<logs.size(); i++){
+            vector<int>& log = logs[i];
             uf.unite(log[1], log[2]);
             if(uf.components==1)
                 return log[0];
